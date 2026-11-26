@@ -18,11 +18,15 @@ const settingsSlice = createSlice({
             state.theme = state.theme === 'light' ? 'dark' : 'light';
         },
         setFontSize(state, action) {
-            state.fontSize = action.payload;
+            if (action.payload >= 10 && action.payload <= 30)
+                state.fontSize = action.payload;
+        }, 
+        resetSettings() {
+            return initialState;
         }
         
     }
 })
 
-export const { toggleLanguage, toggleTheme, setFontSize } = settingsSlice.actions;
+export const { toggleLanguage, toggleTheme, setFontSize, resetSettings } = settingsSlice.actions;
 export default settingsSlice.reducer;
