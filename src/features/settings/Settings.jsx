@@ -20,9 +20,9 @@ export default function Settings() {
       </div>
 
       <div>
-        <span>Font size: </span>
+        <span>Font size: {fontSize}px </span>
         <input
-          type="number"
+          type="range"
           min={10}
           max={30}
           value={fontSize}
